@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Publisher Catalogue — PT Universe Extraordinary Quark</title>
+  <title>The Book Collection — PT Universe Extraordinary Quark</title>
   <meta name="description" content="Official e-book catalogue of PT Universe Extraordinary Quark. Science, leadership, wellness, and more.">
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
   <style>
@@ -22,6 +22,22 @@
     .filter-row { max-width: 960px; margin: 0 auto 40px; padding: 0 48px; display: flex; gap: 12px; flex-wrap: wrap; }
     .filter-btn { font-size: 11px; letter-spacing: 2px; text-transform: uppercase; padding: 6px 16px; border: 1px solid #d4c9b0; background: transparent; color: var(--muted); cursor: pointer; transition: all 0.2s; }
     .filter-btn.active, .filter-btn:hover { border-color: var(--accent); color: var(--accent); background: #e8f0ec; }
+    .filter-row { margin-bottom: 16px; align-items: center; }
+    .filter-row-lang { margin-bottom: 40px; }
+    .filter-label { font-size: 10px; letter-spacing: 2px; text-transform: uppercase; color: var(--muted); min-width: 72px; }
+    .book-card[hidden] { display: none; }
+    .card-cover.square { width: 110px; }
+    .shelf-head { max-width: 960px; margin: 48px auto 20px; padding: 0 48px; }
+    .hero-tagline { font-family: 'Playfair Display', serif; font-style: italic; font-size: 18px !important; color: var(--gold) !important; margin-bottom: 10px; }
+    .shelf-num { font-family: 'Playfair Display', serif; font-size: 13px; letter-spacing: 3px; color: var(--gold); margin-bottom: 2px; }
+    .shelf-head h2 { font-family: 'Playfair Display', serif; font-size: 26px; font-weight: 400; color: var(--ink); padding-bottom: 8px; border-bottom: 1px solid #d4c9b0; margin-bottom: 8px; }
+    .shelf-head p { font-size: 13px; color: var(--muted); }
+    .shelf-count { margin-left: 8px; font-size: 10px; letter-spacing: 1px; text-transform: uppercase; color: var(--accent); }
+    .shelf[hidden] { display: none; }
+    .shelves .shelf:first-child .shelf-head { margin-top: 8px; }
+    @media (max-width: 680px) { .shelf-head { padding: 0 24px; } }
+    .empty-msg { max-width: 960px; margin: 0 auto; grid-column: 1 / -1; text-align: center; color: var(--muted); font-size: 14px; padding: 24px 0; }
+    .empty-msg[hidden] { display: none; }
     .catalogue { max-width: 960px; margin: 0 auto; padding: 0 48px; display: grid; grid-template-columns: repeat(2, 1fr); gap: 32px; }
     .book-card { background: var(--card-bg); display: flex; gap: 24px; padding: 24px; transition: box-shadow 0.2s; text-decoration: none; color: inherit; border-bottom: 2px solid transparent; }
     .book-card:hover { box-shadow: 0 8px 32px rgba(0,0,0,0.08); border-bottom-color: var(--gold); }
@@ -68,29 +84,46 @@
   </div>
 </header>
 <section class="hero-section">
-  <h1>Our E-Book Catalogue</h1>
-  <p>Titles spanning science, leadership, wellness, and beyond — published under PT Universe Extraordinary Quark and its imprints.</p>
+  <h1>The Book Collection</h1>
+  <p class="hero-tagline">Explore Ideas. Expand Perspectives. Discover Possibilities.</p>
+  <p>Books on business, leadership, the mind, relationships, and more, published by PT Universe Extraordinary Quark and its imprints.</p>
 </section>
-<div class="filter-row">
-  <button class="filter-btn active">All</button>
-  <button class="filter-btn">Bahasa Indonesia</button>
-  <button class="filter-btn">English</button>
-  <button class="filter-btn">Spacefinity Horizon</button>
-  <button class="filter-btn">Aetherium Horizon</button>
+<div class="filter-row" data-group="cat">
+  <span class="filter-label">Collection</span>
+  <button class="filter-btn active" data-value="all">All</button>
+  <button class="filter-btn" data-value="bisnis">01. The Future of Business</button>
+  <button class="filter-btn" data-value="kepemimpinan">02. The Art of Influence</button>
+  <button class="filter-btn" data-value="pikiran">03. The Inner Universe</button>
+  <button class="filter-btn" data-value="relasi">04. The Human Connection</button>
+  <button class="filter-btn" data-value="zilo">05. The Zilo Squad</button>
+  <button class="filter-btn" data-value="anak">06. Little Wonder Worlds</button>
 </div>
-<main class="catalogue">
-  <a href="/complexity-science" class="book-card">
-    <div class="card-cover"><img src="https://public-files.gumroad.com/bozo9k89a0ucy28ju28mm2hoe2v2" alt="Rahasia cover"></div>
+<div class="filter-row filter-row-lang" data-group="lang">
+  <span class="filter-label">Language</span>
+  <button class="filter-btn active" data-value="all">All</button>
+  <button class="filter-btn" data-value="id">Bahasa Indonesia</button>
+  <button class="filter-btn" data-value="en">English</button>
+</div>
+<main class="shelves">
+<section class="shelf" data-cat="bisnis">
+  <div class="shelf-head">
+    <div class="shelf-num">01</div>
+    <h2>The Future of Business</h2>
+    <p>Business, Strategy, Technology &amp; AI <span class="shelf-count">3 titles</span></p>
+  </div>
+  <div class="catalogue">
+  <a href="/the-ai-business-architect" class="book-card" data-cat="bisnis" data-lang="id">
+    <div class="card-cover"><img src="/covers/VX0002-id.webp" alt="The AI Business Architect cover" loading="lazy"></div>
     <div class="card-info">
       <div class="card-imprint">Spacefinity Horizon</div>
-      <div class="card-title">RAHASIA</div>
-      <div class="card-subtitle">Complexity Science dan Cara Dunia Benar-Benar Bekerja</div>
-      <div class="card-meta"><span>Bahasa Indonesia</span><span>151 halaman</span><span>PDF</span></div>
-      <div class="card-price">Rp 45.000</div>
+      <div class="card-title">The AI Business Architect</div>
+      <div class="card-subtitle">Merancang Sistem Cerdas, Membangun Bisnis Berbasis AI, dan Menciptakan Pendapatan yang Dapat Diskalakan</div>
+      <div class="card-meta"><span>Bahasa Indonesia</span><span>viii + 692 halaman</span><span>PDF</span></div>
+      <div class="card-price">Rp 119.000</div>
       <span class="card-btn">Lihat Detail →</span>
     </div>
   </a>
-  <a href="/remote-work-playbook" class="book-card">
+  <a href="/remote-work-playbook" class="book-card" data-cat="bisnis" data-lang="en">
     <div class="card-cover"><img src="https://public-files.gumroad.com/aevar8jvlprg6ru1nzt0rjdmfqv7" alt="Remote Work Playbook cover"></div>
     <div class="card-info">
       <div class="card-imprint">Spacefinity Horizon</div>
@@ -101,7 +134,38 @@
       <span class="card-btn">View Detail →</span>
     </div>
   </a>
-  <a href="/remote-work-leadership" class="book-card">
+  <a href="/tropical-food-forest-economy" class="book-card" data-cat="bisnis" data-lang="id">
+    <div class="card-cover"><img src="/covers/VX0008-id.webp" alt="Tropical Food Forest Economy cover" loading="lazy"></div>
+    <div class="card-info">
+      <div class="card-imprint">Spacefinity Horizon</div>
+      <div class="card-title">Tropical Food Forest Economy</div>
+      <div class="card-subtitle">Dari Panen Melimpah hingga Kredit Karbon</div>
+      <div class="card-meta"><span>Bahasa Indonesia</span><span>v + 84 halaman</span><span>PDF</span></div>
+      <div class="card-price">Rp 45.000</div>
+      <span class="card-btn">Lihat Detail →</span>
+    </div>
+  </a>
+  </div>
+</section>
+<section class="shelf" data-cat="kepemimpinan">
+  <div class="shelf-head">
+    <div class="shelf-num">02</div>
+    <h2>The Art of Influence</h2>
+    <p>Leadership &amp; Communication <span class="shelf-count">3 titles</span></p>
+  </div>
+  <div class="catalogue">
+  <a href="/nlp-for-leadership" class="book-card" data-cat="kepemimpinan" data-lang="id">
+    <div class="card-cover"><img src="/covers/VX0012-id.webp" alt="NLP for Leadership cover" loading="lazy"></div>
+    <div class="card-info">
+      <div class="card-imprint">Spacefinity Horizon</div>
+      <div class="card-title">NLP for Leadership</div>
+      <div class="card-subtitle">Menguasai Komunikasi dan Pengaruh</div>
+      <div class="card-meta"><span>Bahasa Indonesia</span><span>x + 141 halaman</span><span>PDF</span></div>
+      <div class="card-price">Rp 79.000</div>
+      <span class="card-btn">Lihat Detail →</span>
+    </div>
+  </a>
+  <a href="/remote-work-leadership" class="book-card" data-cat="kepemimpinan" data-lang="en">
     <div class="card-cover"><img src="https://public-files.gumroad.com/fidjyr0sms2af4pfa5dbvs5olfk5" alt="Remote Work Leadership cover"></div>
     <div class="card-info">
       <div class="card-imprint">Spacefinity Horizon</div>
@@ -112,7 +176,91 @@
       <span class="card-btn">View Detail →</span>
     </div>
   </a>
-  <a href="/before-i-do" class="book-card">
+  <a href="/jadilah-mata-air" class="book-card" data-cat="kepemimpinan" data-lang="id">
+    <div class="card-cover"><img src="/covers/VX0001-id.webp" alt="Jadilah Mata Air cover" loading="lazy"></div>
+    <div class="card-info">
+      <div class="card-imprint">Spacefinity Horizon</div>
+      <div class="card-title">Jadilah Mata Air</div>
+      <div class="card-subtitle">Panduan Praktis Public Speaking Berbasis NLP</div>
+      <div class="card-meta"><span>Bahasa Indonesia</span><span>vi + 112 halaman</span><span>PDF</span></div>
+      <div class="card-price">Rp 69.000</div>
+      <span class="card-btn">Lihat Detail →</span>
+    </div>
+  </a>
+  </div>
+</section>
+<section class="shelf" data-cat="pikiran">
+  <div class="shelf-head">
+    <div class="shelf-num">03</div>
+    <h2>The Inner Universe</h2>
+    <p>Mind, Consciousness &amp; Human Potential <span class="shelf-count">4 titles</span></p>
+  </div>
+  <div class="catalogue">
+  <a href="/mastering-the-inner-game" class="book-card" data-cat="pikiran" data-lang="id">
+    <div class="card-cover"><img src="/covers/VX0006-id.webp" alt="Mastering the Inner Game cover" loading="lazy"></div>
+    <div class="card-info">
+      <div class="card-imprint">Aetherium Horizon</div>
+      <div class="card-title">Mastering the Inner Game</div>
+      <div class="card-subtitle">Mengapa Orang Cerdas Sering Tertahan di Bawah Potensinya</div>
+      <div class="card-meta"><span>Bahasa Indonesia</span><span>v + 160 halaman</span><span>PDF</span></div>
+      <div class="card-price">Rp 69.000</div>
+      <span class="card-btn">Lihat Detail →</span>
+    </div>
+  </a>
+  <a href="/the-human-experience" class="book-card" data-cat="pikiran" data-lang="id">
+    <div class="card-cover"><img src="/covers/VX0005-id.webp" alt="The Human Experience cover" loading="lazy"></div>
+    <div class="card-info">
+      <div class="card-imprint">Aetherium Horizon</div>
+      <div class="card-title">The Human Experience</div>
+      <div class="card-subtitle">The Universe Within and Beyond</div>
+      <div class="card-meta"><span>Bahasa Indonesia</span><span>x + 238 halaman</span><span>PDF</span></div>
+      <div class="card-price">Rp 79.000</div>
+      <span class="card-btn">Lihat Detail →</span>
+    </div>
+  </a>
+  <a href="/the-web-of-becoming" class="book-card" data-cat="pikiran" data-lang="id">
+    <div class="card-cover"><img src="/covers/VX0004-id.webp" alt="The Web of Becoming cover" loading="lazy"></div>
+    <div class="card-info">
+      <div class="card-imprint">Aetherium Horizon</div>
+      <div class="card-title">The Web of Becoming</div>
+      <div class="card-subtitle">Pola Tersembunyi yang Menghubungkan Galaksi, Neuron, dan Diri yang Kita Bentuk</div>
+      <div class="card-meta"><span>Bahasa Indonesia</span><span>xiii + 232 halaman</span><span>PDF</span></div>
+      <div class="card-price">Rp 79.000</div>
+      <span class="card-btn">Lihat Detail →</span>
+    </div>
+  </a>
+  <a href="/complexity-science" class="book-card" data-cat="pikiran" data-lang="id">
+    <div class="card-cover"><img src="https://public-files.gumroad.com/bozo9k89a0ucy28ju28mm2hoe2v2" alt="Rahasia cover"></div>
+    <div class="card-info">
+      <div class="card-imprint">Spacefinity Horizon</div>
+      <div class="card-title">RAHASIA</div>
+      <div class="card-subtitle">Complexity Science dan Cara Dunia Benar-Benar Bekerja</div>
+      <div class="card-meta"><span>Bahasa Indonesia</span><span>151 halaman</span><span>PDF</span></div>
+      <div class="card-price">Rp 45.000</div>
+      <span class="card-btn">Lihat Detail →</span>
+    </div>
+  </a>
+  </div>
+</section>
+<section class="shelf" data-cat="relasi">
+  <div class="shelf-head">
+    <div class="shelf-num">04</div>
+    <h2>The Human Connection</h2>
+    <p>Relationship &amp; Love <span class="shelf-count">2 titles</span></p>
+  </div>
+  <div class="catalogue">
+  <a href="/love-blueprint" class="book-card" data-cat="relasi" data-lang="id">
+    <div class="card-cover"><img src="/covers/VX0024-id.webp" alt="Love Blueprint cover" loading="lazy"></div>
+    <div class="card-info">
+      <div class="card-imprint">Spacefinity Horizon</div>
+      <div class="card-title">Love Blueprint</div>
+      <div class="card-subtitle">Berhenti Mengejar, Mulai Selaras</div>
+      <div class="card-meta"><span>Bahasa Indonesia</span><span>v + 118 halaman</span><span>PDF</span></div>
+      <div class="card-price">Rp 45.000</div>
+      <span class="card-btn">Lihat Detail →</span>
+    </div>
+  </a>
+  <a href="/before-i-do" class="book-card" data-cat="relasi" data-lang="en">
     <div class="card-cover"><img src="https://public-files.gumroad.com/y6suw2ppgrt7hzl59lz2vhhpooe7" alt="Before I Do cover"></div>
     <div class="card-info">
       <div class="card-imprint">Aetherium Horizon</div>
@@ -123,6 +271,104 @@
       <span class="card-btn">View Detail →</span>
     </div>
   </a>
+  </div>
+</section>
+<section class="shelf" data-cat="zilo">
+  <div class="shelf-head">
+    <div class="shelf-num">05</div>
+    <h2>The Zilo Squad</h2>
+    <p>The Zilo Squad Collection <span class="shelf-count">5 titles</span></p>
+  </div>
+  <div class="catalogue">
+  <a href="/zilo" class="book-card" data-cat="zilo" data-lang="id">
+    <div class="card-cover"><img src="/covers/VX0026-id.webp" alt="Zilo: Zero to Glow cover" loading="lazy"></div>
+    <div class="card-info">
+      <div class="card-imprint">The Zilo Squad by Spacefinity</div>
+      <div class="card-title">Zilo: Zero to Glow</div>
+      <div class="card-subtitle">Petualangan Menyalakan Cahaya di Dalam Diri</div>
+      <div class="card-meta"><span>Bahasa Indonesia</span><span>ix + 80 halaman</span><span>PDF</span></div>
+      <div class="card-price">Rp 49.000</div>
+      <span class="card-btn">Lihat Detail →</span>
+    </div>
+  </a>
+  <a href="/self-mastery" class="book-card" data-cat="zilo" data-lang="id">
+    <div class="card-cover"><img src="/covers/VX0020-id.webp" alt="Self Mastery for a Better You cover" loading="lazy"></div>
+    <div class="card-info">
+      <div class="card-imprint">The Zilo Squad by Spacefinity</div>
+      <div class="card-title">Self Mastery for a Better You</div>
+      <div class="card-subtitle">Break the Wave, Not Your Vibe</div>
+      <div class="card-meta"><span>Bahasa Indonesia</span><span>ix + 88 halaman</span><span>PDF</span></div>
+      <div class="card-price">Rp 49.000</div>
+      <span class="card-btn">Lihat Detail →</span>
+    </div>
+  </a>
+  <a href="/zero-bucks" class="book-card" data-cat="zilo" data-lang="id">
+    <div class="card-cover"><img src="/covers/VX0023-id.webp" alt="Zero Bucks cover" loading="lazy"></div>
+    <div class="card-info">
+      <div class="card-imprint">The Zilo Squad by Spacefinity</div>
+      <div class="card-title">Zero Bucks</div>
+      <div class="card-subtitle">Jadi Bos Muda Bermodal Receh</div>
+      <div class="card-meta"><span>Bahasa Indonesia</span><span>x + 79 halaman</span><span>PDF</span></div>
+      <div class="card-price">Rp 49.000</div>
+      <span class="card-btn">Lihat Detail →</span>
+    </div>
+  </a>
+  <a href="/digital-marketing-zero-to-launch" class="book-card" data-cat="zilo" data-lang="id">
+    <div class="card-cover"><img src="/covers/VX0022-id.webp" alt="Digital Marketing cover" loading="lazy"></div>
+    <div class="card-info">
+      <div class="card-imprint">The Zilo Squad by Spacefinity</div>
+      <div class="card-title">Digital Marketing</div>
+      <div class="card-subtitle">Zero to Launch</div>
+      <div class="card-meta"><span>Bahasa Indonesia</span><span>x + 81 halaman</span><span>PDF</span></div>
+      <div class="card-price">Rp 49.000</div>
+      <span class="card-btn">Lihat Detail →</span>
+    </div>
+  </a>
+  <a href="/quantum-quest" class="book-card" data-cat="zilo" data-lang="id">
+    <div class="card-cover"><img src="/covers/VX0021-id.webp" alt="Quantum Quest cover" loading="lazy"></div>
+    <div class="card-info">
+      <div class="card-imprint">The Zilo Squad by Spacefinity</div>
+      <div class="card-title">Quantum Quest</div>
+      <div class="card-subtitle">Dunia Komputasi Masa Depan</div>
+      <div class="card-meta"><span>Bahasa Indonesia</span><span>ix + 110 halaman</span><span>PDF</span></div>
+      <div class="card-price">Rp 49.000</div>
+      <span class="card-btn">Lihat Detail →</span>
+    </div>
+  </a>
+  </div>
+</section>
+<section class="shelf" data-cat="anak">
+  <div class="shelf-head">
+    <div class="shelf-num">06</div>
+    <h2>Little Wonder Worlds</h2>
+    <p>Children's &amp; Juvenile Books <span class="shelf-count">2 titles</span></p>
+  </div>
+  <div class="catalogue">
+  <a href="/moni-the-smiley-doll" class="book-card" data-cat="anak" data-lang="en">
+    <div class="card-cover square"><img src="/covers/VX0017-en.webp" alt="Moni the Smiley Doll cover" loading="lazy"></div>
+    <div class="card-info">
+      <div class="card-imprint">Spacefinity Horizon</div>
+      <div class="card-title">Moni the Smiley Doll</div>
+      <div class="card-subtitle">A Story About Love, Letting Go, and Caring for Our Toys</div>
+      <div class="card-meta"><span>English</span><span>23 pages</span><span>PDF</span></div>
+      <div class="card-price">Rp 59.000</div>
+      <span class="card-btn">View Detail →</span>
+    </div>
+  </a>
+  <a href="/luna-and-pipo" class="book-card" data-cat="anak" data-lang="en">
+    <div class="card-cover square"><img src="/covers/VX0025-en.webp" alt="Luna and Pipo cover" loading="lazy"></div>
+    <div class="card-info">
+      <div class="card-imprint">Spacefinity Horizon</div>
+      <div class="card-title">Luna and Pipo</div>
+      <div class="card-subtitle">A Story About Growing Up Together</div>
+      <div class="card-meta"><span>English</span><span>22 pages</span><span>PDF</span></div>
+      <div class="card-price">Rp 59.000</div>
+      <span class="card-btn">View Detail →</span>
+    </div>
+  </a>
+  </div>
+</section>
+  <p class="empty-msg" hidden>No books match this filter yet. / Belum ada buku untuk pilihan ini.</p>
 </main>
 <div class="contact-strip">
   <div class="contact-left" style="text-align:center;">
@@ -141,5 +387,38 @@
   </div>
 </div>
 <footer>© 2026 PT Universe Extraordinary Quark · All Rights Reserved</footer>
+<script>
+(function () {
+  var state = { cat: "all", lang: "all" };
+  var cards = document.querySelectorAll(".book-card");
+  var empty = document.querySelector(".empty-msg");
+  function apply() {
+    var shown = 0;
+    for (var i = 0; i < cards.length; i++) {
+      var c = cards[i];
+      var ok = (state.cat === "all" || c.getAttribute("data-cat") === state.cat) &&
+               (state.lang === "all" || c.getAttribute("data-lang") === state.lang);
+      c.hidden = !ok;
+      if (ok) shown++;
+    }
+    document.querySelectorAll(".shelf").forEach(function (sh) {
+      var catOk = state.cat === "all" || sh.getAttribute("data-cat") === state.cat;
+      sh.hidden = !catOk || !sh.querySelector(".book-card:not([hidden])");
+    });
+    empty.hidden = shown > 0;
+  }
+  document.querySelectorAll(".filter-row").forEach(function (row) {
+    var group = row.getAttribute("data-group");
+    row.addEventListener("click", function (e) {
+      var btn = e.target.closest(".filter-btn");
+      if (!btn) return;
+      row.querySelectorAll(".filter-btn").forEach(function (b) { b.classList.remove("active"); });
+      btn.classList.add("active");
+      state[group] = btn.getAttribute("data-value");
+      apply();
+    });
+  });
+})();
+</script>
 </body>
 </html>
