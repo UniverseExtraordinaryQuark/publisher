@@ -8,7 +8,7 @@
   // Client Key aman ditaruh di halaman web (Server Key JANGAN pernah).
   var CLIENT_KEY = {
     sandbox: "Mid-client-Lv0DN7FuQFCcSBCE",
-    production: "ISI_CLIENT_KEY_PRODUCTION",
+    production: "Mid-client-Lv0DN7FuQFCcSBCE",
   };
 
   var SNAP_SRC = {
